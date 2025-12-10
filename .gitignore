@@ -1,0 +1,12 @@
+# Entorno virtual
+venv/
+
+# Archivos de caché de Python
+__pycache__/
+*.pyc
+
+# Archivos de base de datos
+*.db
+
+# Tickets generados y otros archivos de texto
+*.txt

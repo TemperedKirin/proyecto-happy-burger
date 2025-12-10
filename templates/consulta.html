@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Pedidos - Happy Burger</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 40px; }
+        .container { max-width: 600px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1, h2 { color: #333; text-align: center; }
+        h1 { color: #ff8c00; }
+        form { display: flex; justify-content: center; margin-bottom: 20px; }
+        input[type="text"] { padding: 10px; width: 70%; border: 1px solid #ddd; border-radius: 4px; }
+        input[type="submit"] { padding: 10px 20px; background-color: #ff8c00; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        .ticket { border: 1px solid #ddd; padding: 15px; margin-top: 20px; border-radius: 5px; background-color: #fafafa; }
+        .ticket p { margin: 5px 0; }
+        .ticket strong { color: #555; }
+        .error { color: #d9534f; text-align: center; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Happy Burger</h1>
+        <h2>Consulta tu Pedido</h2>
+
+        <form action="/" method="post">
+            <input type="text" name="pedido_id" placeholder="Ingresa el número de pedido" required>
+            <input type="submit" value="Buscar">
+        </form>
+
+        {% if pedido %}
+            <div class="ticket">
+                <h2>Detalles del Pedido #{{ pedido.pedido_id }}</h2>
+                <p><strong>Fecha:</strong> {{ pedido.fecha }}</p>
+                <hr>
+                <h3>Cliente</h3>
+                <p><strong>Nombre:</strong> {{ pedido.cliente_nombre }}</p>
+                <p><strong>Correo:</strong> {{ pedido.cliente_correo }}</p>
+                <hr>
+                <h3>Producto</h3>
+                <p><strong>Nombre:</strong> {{ pedido.producto_nombre }}</p>
+                <p><strong>Cantidad:</strong> {{ pedido.cantidad }}</p>
+                <p><strong>Precio Unitario:</strong> ${{ "%.2f"|format(pedido.precio_unitario) }}</p>
+                <hr>
+                <h3><strong>Total: ${{ "%.2f"|format(pedido.precio_total) }}</strong></h3>
+            </div>
+        {% endif %}
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
